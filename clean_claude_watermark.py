@@ -25,7 +25,7 @@ import urllib.error
 import urllib.request
 
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 # Caracteres invisibles couramment utilises par les watermarks Unicode, les
 # balises furtives et les attaques de texte bidirectionnel. Les separateurs
@@ -41,9 +41,11 @@ SUSPICIOUS_RANGES = (
     (0x202A, 0x202E),  # bidi embeddings / overrides
     (0x2060, 0x206F),  # word joiner and bidi isolates
     (0x3164, 0x3164),  # Hangul filler
+    (0xFE00, 0xFE0F),  # variation selectors
     (0xFEFF, 0xFEFF),  # zero-width no-break space / BOM
     (0xFFF9, 0xFFFB),  # interlinear annotation controls
     (0xE0000, 0xE007F),  # Unicode tags
+    (0xE0100, 0xE01EF),  # variation selectors supplement
 )
 
 LOCK_RE = re.compile(
